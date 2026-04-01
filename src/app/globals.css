@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+/* Readdy brand + Apple neutrals; attribute colors per brand guide */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1d1d1f;
+  --muted: #86868b;
+  --border: #e8e8ed;
+  /* Attribute colors (Readdy) */
+  --color-link: #6859e8;
+  --color-link-hover: #5747d9;
+  --color-success: #34c759;
+  --color-success-muted: rgba(52, 199, 89, 0.12);
+  --color-warning: #ff9f0a;
+  --color-warning-muted: rgba(255, 159, 10, 0.14);
+  --color-error: #ff3b30;
+  --color-error-muted: rgba(255, 59, 48, 0.1);
+  /* Primary CTA: brand violet */
+  --color-cta: #6859e8;
+  --color-cta-hover: #5747d9;
+  /* Focus ring (neon outline, brand) */
+  --ring-brand: rgba(104, 89, 232, 0.4);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-poppins), "Poppins", ui-sans-serif, system-ui,
+    sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Display (Cal Sans): H1 weight 700 per brand typography */
+.font-display {
+  font-family: "Cal Sans", var(--font-poppins), ui-sans-serif, system-ui,
+    sans-serif;
+  font-weight: 700;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
 }
